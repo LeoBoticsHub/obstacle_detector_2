@@ -146,6 +146,7 @@ private:
   double p_max_y_limit_;
 
   std::string p_frame_id_;
+  std::string p_scan_sub_;
   std::string published_obstacles_frame_id_ = "";
 };
 

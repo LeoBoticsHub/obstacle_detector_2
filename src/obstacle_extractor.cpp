@@ -88,6 +88,7 @@ void ObstacleExtractor::updateParamsUtil(){
   nh_->declare_parameter("min_y_limit", rclcpp::PARAMETER_DOUBLE);
   nh_->declare_parameter("max_y_limit", rclcpp::PARAMETER_DOUBLE);
   nh_->declare_parameter("frame_id", rclcpp::PARAMETER_STRING);
+  nh_->declare_parameter("scan_sub", rclcpp::PARAMETER_STRING);
 
   nh_->get_parameter_or("active", p_active_, true);
   nh_->get_parameter_or("use_scan", p_use_scan_, true);
@@ -112,13 +113,14 @@ void ObstacleExtractor::updateParamsUtil(){
   nh_->get_parameter_or("min_y_limit", p_min_y_limit_, -10.0);
   nh_->get_parameter_or("max_y_limit", p_max_y_limit_,  10.0);
   nh_->get_parameter_or("frame_id", p_frame_id_, std::string{"odom"});
+  nh_->get_parameter_or("scan_sub", p_scan_sub_, std::string{"/sensors/lidar3d_0/scan"});
 
   if (p_active_ != prev_active) {
     if (p_active_) {
       if (p_use_scan_){
         RCLCPP_INFO_STREAM_ONCE(nh_->get_logger(), "Using LaserScan topic");
         scan_sub_ = nh_->create_subscription<sensor_msgs::msg::LaserScan>(
-            "/sensors/lidar3d_0/scan", rclcpp::SensorDataQoS(), std::bind(&ObstacleExtractor::scanCallback, this, std::placeholders::_1));
+            p_scan_sub_, rclcpp::SensorDataQoS(), std::bind(&ObstacleExtractor::scanCallback, this, std::placeholders::_1));
       }else if (p_use_pcl_){
         RCLCPP_INFO_STREAM_ONCE(nh_->get_logger(), "Using PointCloud1 topic");
         pcl_sub_ = nh_->create_subscription<sensor_msgs::msg::PointCloud>(
