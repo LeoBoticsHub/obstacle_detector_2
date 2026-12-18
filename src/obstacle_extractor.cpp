@@ -112,8 +112,8 @@ void ObstacleExtractor::updateParamsUtil(){
   nh_->get_parameter_or("max_x_limit", p_max_x_limit_,  10.0);
   nh_->get_parameter_or("min_y_limit", p_min_y_limit_, -10.0);
   nh_->get_parameter_or("max_y_limit", p_max_y_limit_,  10.0);
-  nh_->get_parameter_or("frame_id", p_frame_id_, std::string{"odom"});
-  nh_->get_parameter_or("scan_sub", p_scan_sub_, std::string{"/sensors/lidar3d_0/scan"});
+  nh_->get_parameter_or("frame_id", p_frame_id_, std::string{"lidar_odom"});
+  nh_->get_parameter_or("scan_sub", p_scan_sub_, std::string{"/scan"});
 
   if (p_active_ != prev_active) {
     if (p_active_) {

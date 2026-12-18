@@ -2,8 +2,8 @@
 <launch>
 
   <node name="obstacle_extractor" pkg="obstacle_detector" exec="obstacle_extractor_node">
-    <remap from="/scan" to="/merged_scan" />
-    <remap from="/pcl" to="/scan_filtered" />
+    <!-- <remap from="/scan" to="/merged_scan" /> -->
+    <!-- <remap from="/pcl" to="/scan_filtered" /> -->
     <param name="active"               value="true"/>
     <param name="use_scan"             value="true"/>
     <param name="use_pcl"              value="false"/>
@@ -25,7 +25,7 @@
     <param name="radius_enlargement"   value="0.25"/>
 
     <param name="frame_id"             value="lidar_odom"/>
-    <param name="scan_sub"             value="/sensors/lidar3d_0/scan"/>
+    <param name="scan_sub"             value="/scan"/>
   </node>
 
 </launch>
